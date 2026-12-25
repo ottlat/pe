@@ -1,5 +1,11 @@
 name: Update Movistar EPG
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/update.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 */3 * * *"
