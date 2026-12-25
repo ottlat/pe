@@ -29,7 +29,7 @@ function xmltvStamp(timestamp) {
   return `${d.getUTCFullYear()}${p(d.getUTCMonth()+1)}${p(d.getUTCDate())}${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())} +0000`;
 }
 
-async function directvJson(day) {
+async function directvJson(day, time = 0) {
   const guideUrl = "https://www.directv.com.pe/guia/guia.aspx";
   const commonHeaders = {
     accept: "*/*",
@@ -61,7 +61,7 @@ async function directvJson(day) {
       day: day.getUTCDate(),
       month: day.getUTCMonth() + 1,
       year: day.getUTCFullYear(),
-      time: 0,
+      time,
       minute: 0,
       offSetValue: 0,
       homeScreenFilter: "",
@@ -81,7 +81,12 @@ async function directvJson(day) {
       "x-requested-with": "XMLHttpRequest",
       "sec-fetch-dest": "empty",
       "sec-fetch-mode": "cors",
-      "sec-fetch-site": "same-origin"
+      "sec-fetch-site": "same-origin",
+      "sec-gpc": "1",
+      "sec-ch-ua": '"Not;A=Brand";v="99", "Chromium";v="139", "Google Chrome";v="139"',
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": '"Windows"',
+      "uzlc": "true"
     },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(45000)
@@ -98,7 +103,9 @@ async function directvJson(day) {
   } catch {
     throw new Error("DIRECTV devolvió una respuesta JSON inválida.");
   }
-  if (!Array.isArray(data?.d) || !data.d.length) throw new Error("Respuesta sin canales (JSON d vacío).");
+  if (!Array.isArray(data?.d) || !data.d.length) {
+    throw new Error(`Respuesta JSON sin canales. Parámetros: ${JSON.stringify(payload.filterParam)}. Respuesta: ${JSON.stringify(data).slice(0, 500)}`);
+  }
   return data.d;
 }
 
@@ -116,7 +123,7 @@ async function collectDirectv() {
     const byContentId = new Map();
     for (let offset = 0; offset < 3; offset++) {
       const day = new Date(baseDay.getTime() + offset * DAY_MS);
-      const daily = await directvJson(day);
+      const daily = await directvJson(day, offset === 0 ? peruNow.getUTCHours() : 0);
       for (const channel of daily) {
         const key = String(channel?.ContentChannelID ?? "").trim();
         if (!key) continue;
