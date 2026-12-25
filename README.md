@@ -1,6 +1,6 @@
-# Movistar EPG
+# Perú EPG
 
-Guía electrónica de programación (EPG) consolidada para los servicios Movistar de Perú, Colombia, Chile y Argentina.
+Guía electrónica de programación (EPG) consolidada para los servicios DirecTV Perú, Movistar de Perú, Colombia, Chile y Argentina.
 
 ## Salida
 
