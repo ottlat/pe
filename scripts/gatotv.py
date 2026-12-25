@@ -9,7 +9,7 @@ import sys
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -139,14 +139,10 @@ def slug(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.lower())
 
 
-def timezone_for_channel(name: str) -> ZoneInfo:
-    normalized = re.sub(r"\s+", " ", name or "").casefold()
-    for country in sorted(COUNTRY_TIMEZONES, key=len, reverse=True):
-        if re.search(rf"(?:^|[\s(]){re.escape(country)}\)?$", normalized):
-            return ZoneInfo(COUNTRY_TIMEZONES[country])
-    # Las señales panregionales o sin país explícito se interpretan en Lima.
-    return TZ
-
+def timezone_for_channel(name: str) -> timezone:
+    # GatoTV publica la parrilla en hora fija EST (UTC-5), según el
+    # extractor de referencia de iptv-org. No depende del país del canal.
+    return timezone(timedelta(hours=-5), name="EST")
 
 def convert_clock(value: str, meridiem: str | None) -> tuple[int, int] | None:
     match = re.fullmatch(r"(\d{1,2}):(\d{2})", value)
@@ -187,17 +183,21 @@ def channel_programmes(url: str, day: date, source_tz: ZoneInfo):
     )
 
     found = []
-    for match in row_re.finditer(page.text):
+    schedule_day = day - timedelta(days=1)
+    for index, match in enumerate(row_re.finditer(page.text)):
         start_clock = convert_clock(match.group("start"), match.group("start_ampm"))
         stop_clock = convert_clock(match.group("stop"), match.group("stop_ampm"))
         title = re.sub(r"\s+", " ", match.group("title")).strip()
         title = re.sub(r"^(?:Madrugada|Mañana|Tarde|Noche)\s+", "", title, flags=re.I).strip()
         if not start_clock or not stop_clock or not title or len(title) > 300:
             continue
-        start = datetime(day.year, day.month, day.day, *start_clock, tzinfo=source_tz)
-        stop = datetime(day.year, day.month, day.day, *stop_clock, tzinfo=source_tz)
+        if index == 0 and start_clock[0] >= 5:
+            schedule_day += timedelta(days=1)
+        start = datetime(schedule_day.year, schedule_day.month, schedule_day.day, *start_clock, tzinfo=source_tz)
+        stop = datetime(schedule_day.year, schedule_day.month, schedule_day.day, *stop_clock, tzinfo=source_tz)
         if stop <= start:
             stop += timedelta(days=1)
+            schedule_day += timedelta(days=1)
         if stop - start > timedelta(hours=12):
             continue
         start = start.astimezone(TZ)
@@ -226,9 +226,11 @@ def main():
     if not guide_day:
         raise RuntimeError("No se pudo identificar la fecha de la guía completa de GatoTV.")
 
+    # El catálogo completo se obtiene desde /canales_de_tv, igual que iptv-org.
+    channel_index = fetch_page(f"{BASE_URL}/canales_de_tv")
     channels = []
     seen_urls = set()
-    for link in guide.links:
+    for link in channel_index.links:
         href = link["href"].strip()
         if not href:
             continue
