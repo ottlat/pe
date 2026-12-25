@@ -44,7 +44,19 @@ async function directvJson(day, time = 0) {
     method: "GET",
     headers: {
       ...commonHeaders,
-      accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+      accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+      "accept-encoding": "gzip, deflate, br",
+      host: "www.directv.com.pe",
+      pragma: "no-cache",
+      referer: "https://www.google.com/",
+      "sec-fetch-dest": "document",
+      "sec-fetch-mode": "navigate",
+      "sec-fetch-site": "same-origin",
+      "sec-fetch-user": "?1",
+      "sec-gpc": "1",
+      "sec-ch-ua": '"Not;A=Brand";v="99", "Chromium";v="139", "Google Chrome";v="139"',
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": '"Windows"',
       "upgrade-insecure-requests": "1"
     },
     signal: AbortSignal.timeout(45000)
@@ -104,7 +116,7 @@ async function directvJson(day, time = 0) {
     throw new Error("DIRECTV devolvió una respuesta JSON inválida.");
   }
   if (!Array.isArray(data?.d) || !data.d.length) {
-    throw new Error(`Respuesta JSON sin canales. Parámetros: ${JSON.stringify(payload.filterParam)}. Respuesta: ${JSON.stringify(data).slice(0, 500)}`);
+    throw new Error(`Respuesta JSON sin canales. Parámetros: ${JSON.stringify(payload.filterParam)}. cookies de sesión: ${setCookies.length}. Respuesta: ${JSON.stringify(data).slice(0, 500)}`);
   }
   return data.d;
 }
