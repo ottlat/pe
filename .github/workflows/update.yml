@@ -1,7 +1,7 @@
 name: Update Movistar EPG
 on:
   push:
-    branches: [main]
+    branches: [main, feature/directv-peru]
     paths:
       - "scripts/**"
       - "package.json"
@@ -24,7 +24,16 @@ jobs:
           node-version: 22
       - name: Build XMLTV
         run: npm run build
+      - name: Upload test XMLTV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: epg-prueba-directv-peru
+          path: dist/
+          if-no-files-found: warn
+          retention-days: 3
       - name: Publish guide
+        if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_dispatch'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
