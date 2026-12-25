@@ -30,6 +30,32 @@ function xmltvStamp(timestamp) {
 }
 
 async function directvJson(day) {
+  const guideUrl = "https://www.directv.com.pe/guia/guia.aspx";
+  const commonHeaders = {
+    accept: "*/*",
+    "accept-language": "es-419,es;q=0.9",
+    "cache-control": "no-cache",
+    connection: "keep-alive",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36"
+  };
+
+  // Igual que iptv-org: abrir primero la guía para recibir las cookies de sesión.
+  const page = await fetch(guideUrl, {
+    method: "GET",
+    headers: {
+      ...commonHeaders,
+      accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+      "upgrade-insecure-requests": "1"
+    },
+    signal: AbortSignal.timeout(45000)
+  });
+  if (!page.ok) throw new Error(`GET guía: HTTP ${page.status} ${page.statusText}`);
+  const setCookies = typeof page.headers.getSetCookie === "function"
+    ? page.headers.getSetCookie()
+    : [page.headers.get("set-cookie")].filter(Boolean);
+  const cookie = setCookies.map(value => value.split(";")[0]).filter(Boolean).join("; ");
+  await page.body?.cancel();
+
   const payload = {
     filterParam: {
       day: day.getUTCDate(),
@@ -39,23 +65,39 @@ async function directvJson(day) {
       minute: 0,
       offSetValue: 0,
       homeScreenFilter: "",
-      isHd: "",
-      filtersScreenFilters: [""]
+      filtersScreenFilters: [""],
+      isHd: ""
     }
   };
   const response = await fetch(DIRECTV_URL, {
     method: "POST",
     headers: {
-      accept: "application/json, text/javascript, */*; q=0.01",
+      ...commonHeaders,
+      accept: "*/*",
       "content-type": "application/json; charset=UTF-8",
-      "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
-      referer: "https://www.directv.com.pe/guia/"
+      cookie,
+      origin: "https://www.directv.com.pe",
+      referer: guideUrl,
+      "x-requested-with": "XMLHttpRequest",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin"
     },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(45000)
   });
-  if (!response.ok) throw new Error(`HTTP ${response.status} ${response.statusText}`);
-  const data = await response.json();
+  if (!response.ok) throw new Error(`POST programación: HTTP ${response.status} ${response.statusText}`);
+  const contentType = response.headers.get("content-type") || "";
+  const body = await response.text();
+  if (!contentType.includes("json")) {
+    throw new Error(`DIRECTV respondió ${contentType || "sin Content-Type"} en vez de JSON (HTTP ${response.status}); cuerpo: ${body.slice(0, 140).replace(/\\s+/g, " ")}`);
+  }
+  let data;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    throw new Error("DIRECTV devolvió una respuesta JSON inválida.");
+  }
   if (!Array.isArray(data?.d) || !data.d.length) throw new Error("Respuesta sin canales (JSON d vacío).");
   return data.d;
 }
