@@ -1,0 +1,593 @@
+RELACION DE ID Y NOMBRE DE CANALES - EPG PERU
+Fuente: epg.xml publicado en ottlat/pe (gh-pages).
+Formato: channel_id | nombre del canal
+
+MOVISTAR PERU
+Total: 218
+
+movistar.pe.movistareventos | MOVISTAR EVENTOS
+movistar.pe.latinahd | LATINA HD
+movistar.pe.mdeporteshd | M DEPORTES HD
+movistar.pe.americatelevisionhd | AMERICA TELEVISION HD
+movistar.pe.panamericanatelevisionhd | PANAMERICANA TELEVISION HD
+movistar.pe.movistarplus | MOVISTAR PLUS
+movistar.pe.tvperuhd | TV PERU HD
+movistar.pe.canalnhd | CANAL N HD
+movistar.pe.atvhd | ATV HD
+movistar.pe.rpphd | RPP HD
+movistar.pe.l1 | L1
+movistar.pe.willax | WILLAX
+movistar.pe.globaltv | GLOBAL TV
+movistar.pe.l1max | L1MAX
+movistar.pe.espnhd | ESPN HD
+movistar.pe.espn2hd | ESPN 2 HD
+movistar.pe.espn3hd | ESPN 3 HD
+movistar.pe.espn4hd | ESPN 4 HD
+movistar.pe.espn5hd | ESPN 5 HD
+movistar.pe.espn6hd | ESPN 6 HD
+movistar.pe.espn7hd | ESPN 7 HD
+movistar.pe.alfondohaysitio | AL FONDO HAY SITIO
+movistar.pe.tlnovelas | Tl Novelas
+movistar.pe.lasestrellas | las estrellas
+movistar.pe.kdrama | K-DRAMA
+movistar.pe.veplus | VE PLUS
+movistar.pe.pasioneshd | Pasiones HD
+movistar.pe.juntostv | Juntos TV
+movistar.pe.latele | La Tele
+movistar.pe.tvperu73 | TV PERU 7.3
+movistar.pe.atv | ATV+
+movistar.pe.trivu | TRIVU
+movistar.pe.exitosatv | EXITOSA TV
+movistar.pe.pbo | PBO
+movistar.pe.nativatv | Nativa Tv
+movistar.pe.vivatv | VIVA TV
+movistar.pe.usmptv | USMP TV
+movistar.pe.ovacion | OVACION
+movistar.pe.neotv | Neo TV
+movistar.pe.rumbominero | RUMBO MINERO
+movistar.pe.sonymovies | SONY MOVIES
+movistar.pe.tnt | TNT
+movistar.pe.tntseries |  TNT SERIES
+movistar.pe.studiouniversal | STUDIO UNIVERSAL
+movistar.pe.sony | SONY
+movistar.pe.warnerchannel | WARNER CHANNEL
+movistar.pe.axn | AXN
+movistar.pe.starchannel | STAR CHANNEL
+movistar.pe.fxhd | FX HD
+movistar.pe.usanetwork | USA NETWORK
+movistar.pe.clover | CLOVER
+movistar.pe.fx | FX
+movistar.pe.startvehd | Star TVE HD
+movistar.pe.trutv | TRU TV
+movistar.pe.space | SPACE
+movistar.pe.ae | A&E
+movistar.pe.cinecanal | CINECANAL
+movistar.pe.cinecanalhd | CINECANAL HD
+movistar.pe.comedycentralhd | COMEDY CENTRAL HD
+movistar.pe.universal | UNIVERSAL
+movistar.pe.atresserieshd | ATRES SERIES HD
+movistar.pe.lifetime | LIFETIME
+movistar.pe.magellantv | MAGELLAN TV
+movistar.pe.history | HISTORY
+movistar.pe.natgeo | NAT GEO
+movistar.pe.natgeohd | NAT GEO HD
+movistar.pe.history2 | HISTORY 2
+movistar.pe.lovenaturehd | Love Nature HD
+movistar.pe.homehealth | HOME & HEALTH
+movistar.pe.eentertainment | E! ENTERTAINMENT
+movistar.pe.alacocinatv | ALACOCINA TV
+movistar.pe.sunchannel | SUN CHANNEL
+movistar.pe.ucl | UCL
+movistar.pe.ipe | IPe
+movistar.pe.zoomoo | ZOOMOO
+movistar.pe.cartoonnetwork | CARTOON NETWORK
+movistar.pe.dreamworks | DREAMWORKS
+movistar.pe.nickelodeon | NICKELODEON
+movistar.pe.nickhd | NICK HD
+movistar.pe.disneychannelhd | DISNEY CHANNEL HD
+movistar.pe.disneyjunior | DISNEY JUNIOR
+movistar.pe.babytv | BABY TV
+movistar.pe.babytv-lch6308 | BABY TV
+movistar.pe.clanhd | CLAN HD
+movistar.pe.kidsstars | KIDS STARS
+movistar.pe.plimplim | PLIM PLIM
+movistar.pe.nickjr | NICK JR
+movistar.pe.foxsportspremium | FOX SPORTS PREMIUM
+movistar.pe.espn7 | ESPN 7
+movistar.pe.espn6 | ESPN 6
+movistar.pe.espn2 | ESPN2
+movistar.pe.pxsports | PX SPORTS
+movistar.pe.viaxesportshd | Via X Esports HD
+movistar.pe.jockeyclub | JOCKEY CLUB
+movistar.pe.cnbc | CNBC
+movistar.pe.wobi | WOBI
+movistar.pe.tvlibertad | TVLIBERTAD
+movistar.pe.deutschewelle | DEUTSCHE WELLE
+movistar.pe.voa | VOA
+movistar.pe.bbcworldnews | BBC WORLD NEWS
+movistar.pe.bbcworldnews-lch7114 | BBC WORLD NEWS
+movistar.pe.france24 | FRANCE24
+movistar.pe.foxnews | FOX NEWS
+movistar.pe.foxnews-lch7281 | FOX NEWS
+movistar.pe.congreso | CONGRESO
+movistar.pe.congreso-lch6310 | CONGRESO
+movistar.pe.poderjudicial | PODER JUDICIAL
+movistar.pe.justiciatv | JUSTICIA TV
+movistar.pe.jnetv | JNE TV
+movistar.pe.soltv | SOL TV
+movistar.pe.ewtn | EWTN
+movistar.pe.nuevotiempo | NUEVO TIEMPO
+movistar.pe.enlacetbn | ENLACE TBN
+movistar.pe.enlacetbn-lch6316 | ENLACE TBN
+movistar.pe.jn19telejuan | JN19 TELEJUAN
+movistar.pe.paxtv | PAXTV
+movistar.pe.daystarhd | DAYSTAR HD
+movistar.pe.cristovision | CRISTOVISION
+movistar.pe.bethel | BETHEL
+movistar.pe.mtv | MTV
+movistar.pe.mtvhd | MTV HD
+movistar.pe.toplatino | TOP LATINO
+movistar.pe.karibena | KARIBEÑA
+movistar.pe.telemundo | TELEMUNDO
+movistar.pe.cgtnespanol | CGTN ESPAÑOL
+movistar.pe.rusiatoday | RUSIA TODAY
+movistar.pe.monitor | MONITOR
+movistar.pe.atvhd-lch3451 | ATV+ HD
+movistar.pe.arirang | ARIRANG
+movistar.pe.tvglobo | TV GLOBO
+movistar.pe.telefe | TELEFE
+movistar.pe.telefeinternacional | Telefe Internacional
+movistar.pe.eltrece | EL TRECE
+movistar.pe.tvchile | TV CHILE
+movistar.pe.tvnchile | TVN CHILE
+movistar.pe.telesur | TELESUR
+movistar.pe.tve | TVE
+movistar.pe.tve-lch6294 | TVE
+movistar.pe.antena3 | ANTENA3
+movistar.pe.antena3-lch6292 | ANTENA 3
+movistar.pe.deutschewelle-lch2382 | DEUTSCHE WELLE
+movistar.pe.raitv | RAI TV
+movistar.pe.raiitalia | RAI ITALIA
+movistar.pe.tv5 | TV5
+movistar.pe.tv5-lch6299 | TV5
+movistar.pe.universalpremiere | UNIVERSAL PREMIERE
+movistar.pe.universalcrime | UNIVERSAL CRIME
+movistar.pe.nhk | NHK
+movistar.pe.universalreality | UNIVERSAL REALITY
+movistar.pe.universalcomedy | UNIVERSAL COMEDY
+movistar.pe.cctv | CCTV
+movistar.pe.cctv-lch6479 | CCTV
+movistar.pe.universalcinema | UNIVERSAL CINEMA
+movistar.pe.voa-lch2388 | VOA
+movistar.pe.playboy | PLAYBOY
+movistar.pe.playboyhd | PLAYBOY HD
+movistar.pe.venus | VENUS
+movistar.pe.latina | LATINA
+movistar.pe.mdeportes | M DEPORTES
+movistar.pe.americatelevision | AMERICA TELEVISION
+movistar.pe.panamericanatelevision | PANAMERICANA TELEVISION
+movistar.pe.mplus | M PLUS
+movistar.pe.canaln | CANAL N
+movistar.pe.atv-lch2211 | ATV
+movistar.pe.rpptv | RPP TV
+movistar.pe.tvperu73-lch2214 | TV PERU 7.3
+movistar.pe.global | GLOBAL
+movistar.pe.lateleperu | LA TELE PERU
+movistar.pe.atv-lch2220 | ATV+
+movistar.pe.exitosatv-lch5594 | Exitosa TV
+movistar.pe.exitosatv-lch5595 | Exitosa TV
+movistar.pe.infostarpremium | INFO STAR PREMIUM
+movistar.pe.veplustv | VE PLUS TV
+movistar.pe.hgtv | HGTV
+movistar.pe.nickelodeon-lch5605 | NICKELODEON
+movistar.pe.disney | DISNEY
+movistar.pe.pxsports-lch5607 | PX SPORTS
+movistar.pe.france24-lch5608 | FRANCE24
+movistar.pe.justiciatv-lch5609 | JUSTICIA TV
+movistar.pe.ewtn-lch5610 | EWTN
+movistar.pe.paxtv-lch5611 | PAXTV
+movistar.pe.movistareventoshd | MOVISTAR EVENTOS HD
+movistar.pe.tvperu73hd | TV PERÚ 7.3 HD
+movistar.pe.willaxtvhd | WILLAX TV HD
+movistar.pe.espn4hd-lch5615 | ESPN 4 HD
+movistar.pe.cartoonitohd | CARTOONITO HD
+movistar.pe.canaljhd | CANAL J HD
+movistar.pe.tvnchile-lch5621 | TVN CHILE
+movistar.pe.clover-lch5649 | CLOVER
+movistar.pe.clover-lch5650 | CLOVER
+movistar.pe.disneyjunior-lch5651 | DISNEY JUNIOR
+movistar.pe.tooncast | TOONCAST
+movistar.pe.lollykids | LOLLY KIDS
+movistar.pe.ucl-lch5658 | UCL
+movistar.pe.ucl-lch5659 | UCL
+movistar.pe.eltiempo | EL TIEMPO
+movistar.pe.utv | U TV
+movistar.pe.tvperuhd-lch5666 | TV PERU HD
+movistar.pe.canalj | CANAL J
+movistar.pe.ctc | CTC
+movistar.pe.rtveldiario | RTV EL DIARIO
+movistar.pe.atvsur | ATV SUR
+movistar.pe.unsatv | UNSA TV
+movistar.pe.nhk-lch6513 | NHK
+movistar.pe.amazon | Amazon
+movistar.pe.netflix | Netflix
+movistar.pe.disney-lch6528 | Disney+
+movistar.pe.youtube | YouTube
+movistar.pe.americatelevisionarequipa | AMERICA TELEVISION AREQUIPA
+movistar.pe.americatelevisioncusco | AMERICA TELEVISION CUSCO
+movistar.pe.americatelevisiontrujillo | AMERICA TELEVISION TRUJILLO
+movistar.pe.americatelevisionchiclayo | AMERICA TELEVISION CHICLAYO
+movistar.pe.americatelevisionpiura | AMERICA TELEVISION PIURA
+movistar.pe.panamericanatelevisionarequipa | PANAMERICANA TELEVISION AREQUIPA
+movistar.pe.panamericanatelevisioncusco | PANAMERICANA TELEVISION CUSCO
+movistar.pe.panamericanatelevisiontrujillo | PANAMERICANA TELEVISION TRUJILLO
+movistar.pe.panamericanatelevisionchiclayo | PANAMERICANA TELEVISION CHICLAYO
+movistar.pe.panamericanatelevisionpiura | PANAMERICANA TELEVISION PIURA
+
+DIRECTV PERU
+Total: 364
+
+directv.pe.dgohd | DGOHD
+directv.pe.dgo | DGO
+directv.pe.ghmuhd | GHMUHD
+directv.pe.ghmu | GHMU
+directv.pe.gh24hd | GH24HD
+directv.pe.gh24 | GH24
+directv.pe.ghc1 | GHC1
+directv.pe.gh1hd | GH1HD
+directv.pe.ghc2hd | GHC2HD
+directv.pe.ghc2 | GHC2
+directv.pe.ghc3 | GHC3
+directv.pe.ghc3hd | GHC3HD
+directv.pe.dshow | DSHOW
+directv.pe.extv | EXTV
+directv.pe.latn | LATN
+directv.pe.lathd | LATHD
+directv.pe.lat | LAT
+directv.pe.elcg | ELCG
+directv.pe.ame4hd | AME4HD
+directv.pe.ame4 | AME4
+directv.pe.pan5hd | PAN5HD
+directv.pe.pan5 | PAN5
+directv.pe.atv.hd | ATV+HD
+directv.pe.atv | ATV+
+directv.pe.tv7 | TV7
+directv.pe.tv7hd | TV7HD
+directv.pe.glbl | GLBL
+directv.pe.glblhd | GLBLHD
+directv.pe.atv9hd | ATV9HD
+directv.pe.atv9 | ATV9
+directv.pe.star | STAR
+directv.pe.star.204 | STAR
+directv.pe.wtv | WTV
+directv.pe.a.e | A&E
+directv.pe.a.ehd | A&EHD
+directv.pe.sony | SONY
+directv.pe.sonyhd | SONYHD
+directv.pe.axn.hd | AXN HD
+directv.pe.axn | AXN
+directv.pe.amchd | AMCHD
+directv.pe.amc | AMC
+directv.pe.dtv | DTV
+directv.pe.tntshd | TNTSHD
+directv.pe.tnts | TNTS
+directv.pe.a3sehd | A3SEHD
+directv.pe.a3se | A3SE
+directv.pe.cmdy | CMDY
+directv.pe.tntn | TNTN
+directv.pe.fx | FX
+directv.pe.uni | UNI
+directv.pe.unihd | UNIHD
+directv.pe.usan | USAN
+directv.pe.usa | USA
+directv.pe.adsw | ADSW
+directv.pe.holatv | HOLATV
+directv.pe.holahd | HOLAHD
+directv.pe.e | E!
+directv.pe.e.hd | E!HD
+directv.pe.id.hd | ID HD
+directv.pe.id | ID
+directv.pe.cest | CEST
+directv.pe.nvla | NVLA
+directv.pe.lifehd | LIFEHD
+directv.pe.life | LIFE
+directv.pe.dh.h | DH&H
+directv.pe.amcs | AMCS
+directv.pe.tlmd | TLMD
+directv.pe.gourhd | GOURHD
+directv.pe.gour | GOUR
+directv.pe.food | FOOD
+directv.pe.foodhd | FOODHD
+directv.pe.cartv | CARTV
+directv.pe.mtvhd | MTVHD
+directv.pe.mtv | MTV
+directv.pe.dshw | DSHW
+directv.pe.qmmi | QMMI
+directv.pe.eplu | EPLU
+directv.pe.toon | TOON
+directv.pe.dtv.305 | DTV
+directv.pe.nick | NICK
+directv.pe.nickhd | NICKHD
+directv.pe.nikjr | NIKJR
+directv.pe.nikhd | NIKHD
+directv.pe.rinf | RINF
+directv.pe.disnhd | DISNHD
+directv.pe.dsny | DSNY
+directv.pe.dsjr | DSJR
+directv.pe.dsnyjr | DSNYJR
+directv.pe.bbtv | BBTV
+directv.pe.plim | PLIM
+directv.pe.kids | KIDS
+directv.pe.cnto | CNTO
+directv.pe.ewtn | EWTN
+directv.pe.orbe21 | ORBE21
+directv.pe.enlc | ENLC
+directv.pe.cluz | CLUZ
+directv.pe.dsta | DSTA
+directv.pe.ppv | PPV
+directv.pe.dtv.403 | DTV
+directv.pe.ppv.404 | PPV
+directv.pe.ppv.406 | PPV
+directv.pe.ppv.408 | PPV
+directv.pe.ppv.410 | PPV
+directv.pe.pbtv | PBTV
+directv.pe.vnus | VNUS
+directv.pe.xtsy | XTSY
+directv.pe.hust | HUST
+directv.pe.tnt | TNT
+directv.pe.gldn | GLDN
+directv.pe.dtv.505 | DTV
+directv.pe.somvhd | SOMVHD
+directv.pe.somv | SOMV
+directv.pe.cc | CC
+directv.pe.stun | STUN
+directv.pe.stunhd | STUNHD
+directv.pe.cmaxhd | CMAXHD
+directv.pe.cmax | CMAX
+directv.pe.morb | MORB
+directv.pe.dhehd | DHEHD
+directv.pe.dhe | DHE
+directv.pe.dpel | DPEL
+directv.pe.edge | EDGE
+directv.pe.spac | SPAC
+directv.pe.hbohd | HBOHD
+directv.pe.hboe | HBOE
+directv.pe.hbo2 | HBO2
+directv.pe.hbo2hd | HBO2HD
+directv.pe.hbop | HBOP
+directv.pe.hboshd | HBOSHD
+directv.pe.hbos | HBOS
+directv.pe.hbofhd | HBOFHD
+directv.pe.hbof | HBOF
+directv.pe.hbomun | HBOMUN
+directv.pe.hbopop | HBOPOP
+directv.pe.hboxtm | HBOXTM
+directv.pe.hboxtm.542 | HBOXTM
+directv.pe.upre | UPRE
+directv.pe.uprehd | UPREHD
+directv.pe.unci | UNCI
+directv.pe.uncihd | UNCIHD
+directv.pe.uncy | UNCY
+directv.pe.uncyhd | UNCYHD
+directv.pe.uncehd | UNCEHD
+directv.pe.unce | UNCE
+directv.pe.unrehd | UNREHD
+directv.pe.unre | UNRE
+directv.pe.uprohd | UPROHD
+directv.pe.upro | UPRO
+directv.pe.uncohd | UNCOHD
+directv.pe.unco | UNCO
+directv.pe.dshw.601 | DSHW
+directv.pe.lig1 | LIG1
+directv.pe.li1m | LI1M
+directv.pe.dtsa | DTSA
+directv.pe.dtsu | DTSU
+directv.pe.dtsv | DTSV
+directv.pe.dspe | DSPE
+directv.pe.ds2 | DS2
+directv.pe.dtv2 | DTV2
+directv.pe.dts3 | DTS3
+directv.pe.ds15 | DS15
+directv.pe.dts4 | DTS4
+directv.pe.dts6 | DTS6
+directv.pe.ds16 | DS16
+directv.pe.dts6.617 | DTS6
+directv.pe.ds18 | DS18
+directv.pe.dts7 | DTS7
+directv.pe.espnhd | ESPNHD
+directv.pe.espn | ESPN
+directv.pe.esp2 | ESP2
+directv.pe.espn3a | ESPN3A
+directv.pe.esp5 | ESP5
+directv.pe.espn6 | ESPN6
+directv.pe.esp7 | ESP7
+directv.pe.golfhd | GOLFHD
+directv.pe.golf | GOLF
+directv.pe.tycs | TYCS
+directv.pe.dsra | DSRA
+directv.pe.dtv.650 | DTV
+directv.pe.dnew | DNEW
+directv.pe.cnne | CNNE
+directv.pe.cnni | CNNI
+directv.pe.cnnc | CNNC
+directv.pe.24hr | 24HR
+directv.pe.btv | BTV
+directv.pe.ame2 | Ame2
+directv.pe.tnot | TNOT
+directv.pe.ca26 | CA26
+directv.pe.nt24 | NT24
+directv.pe.crur | CRUR
+directv.pe.cnot | CNOT
+directv.pe.ngeo | NGEO
+directv.pe.disc | DISC
+directv.pe.anml | ANML
+directv.pe.anmlhd | ANMLHD
+directv.pe.trbo | TRBO
+directv.pe.tlchd | TLCHD
+directv.pe.tlc | TLC
+directv.pe.thc | THC
+directv.pe.h2hd | H2HD
+directv.pe.h2 | H2
+directv.pe.uni.760 | UNI
+directv.pe.ant3 | ANT3
+directv.pe.fra24 | FRA24
+directv.pe.rai | RAI
+directv.pe.bbc | BBC
+directv.pe.dw | DW
+directv.pe.crcl | CRCL
+directv.pe.tmpo | TMPO
+directv.pe.tvcl | TVCL
+directv.pe.ntel | NTEL
+directv.pe.glbo | GLBO
+directv.pe.rtpi | RTPI
+directv.pe.zee | ZEE
+directv.pe.nhk | NHK
+directv.pe.c13i | C13I
+directv.pe.tlfi | TLFI
+directv.pe.cgtn | CGTN
+directv.pe.dtv.801 | DTV
+directv.pe.eplu.804 | EPLU
+directv.pe.dsra.901 | DSRA
+directv.pe.cnur | CNUR
+directv.pe.cara | CARA
+directv.pe.rfi | RFI
+directv.pe.oxig | OXIG
+directv.pe.st92 | ST92
+directv.pe.moda | MODA
+directv.pe.aleb | ALEB
+directv.pe.asrc | ASRC
+directv.pe.dtvhd | DTVHD
+directv.pe.ghmuhd.1105 | GHMUHD
+directv.pe.gh24hd.1106 | GH24HD
+directv.pe.ghc1hd | GHC1HD
+directv.pe.ghc2hd.1108 | GHC2HD
+directv.pe.ghc3hd.1109 | GHC3HD
+directv.pe.dshow.1127 | DSHOW
+directv.pe.rpphd | RPPHD
+directv.pe.tvnot | TVNOT
+directv.pe.willax | WILLAX
+directv.pe.lathd.1192 | LATHD
+directv.pe.alc.hd | ALC HD
+directv.pe.ame4hd.1194 | AME4HD
+directv.pe.pan5hd.1195 | PAN5HD
+directv.pe.atv.hd.1196 | ATV+HD
+directv.pe.tv7hd.1197 | TV7HD
+directv.pe.glblhd.1198 | GLBLHD
+directv.pe.atv9hd.1199 | ATV9HD
+directv.pe.dtvhd.1202 | DTVHD
+directv.pe.star.1204 | STAR
+directv.pe.wtvhd | WTVHD
+directv.pe.a.ehd.1207 | A&EHD
+directv.pe.sonyhd.1208 | SONYHD
+directv.pe.axn.hd.1209 | AXN HD
+directv.pe.amchd.1210 | AMCHD
+directv.pe.tntshd.1213 | TNTSHD
+directv.pe.a3sehd.1214 | A3SEHD
+directv.pe.cmdyhd | CMDYHD
+directv.pe.fx.hd | FX HD
+directv.pe.unihd.1218 | UNIHD
+directv.pe.usan.1219 | USAN
+directv.pe.holahd.1221 | HOLAHD
+directv.pe.e.hd.1222 | E!HD
+directv.pe.id.hd.1223 | ID HD
+directv.pe.lifehd.1228 | LIFEHD
+directv.pe.dh.hhd | DH&HHD
+directv.pe.gourhd.1232 | GOURHD
+directv.pe.foodhd.1233 | FOODHD
+directv.pe.hgtvhd | HGTVHD
+directv.pe.ve.hd | Ve+HD
+directv.pe.mtvhd.1264 | MTVHD
+directv.pe.mtophd | MTOPHD
+directv.pe.tmiahd | TMIAHD
+directv.pe.dshow.1267 | DSHOW
+directv.pe.intihd | INTIHD
+directv.pe.dtvhd.1300 | DTVHD
+directv.pe.epluhd | EPLUHD
+directv.pe.toonhd | TOONHD
+directv.pe.nickhd.1308 | NICKHD
+directv.pe.nikhd.1309 | NIKHD
+directv.pe.rinfhd | RINFHD
+directv.pe.disnhd.1312 | DISNHD
+directv.pe.dsnyjr.1315 | DSNYJR
+directv.pe.bbtv.1317 | BBTV
+directv.pe.plimhd | PLIMHD
+directv.pe.kidshd | KIDSHD
+directv.pe.dtvhd.1400 | DTVHD
+directv.pe.ppvhd | PPVHD
+directv.pe.ppvhd.1404 | PPVHD
+directv.pe.ppvhd.1406 | PPVHD
+directv.pe.ppvhd.1408 | PPVHD
+directv.pe.ppvhd.1410 | PPVHD
+directv.pe.tnthd | TNTHD
+directv.pe.gldnhd | GLDNHD
+directv.pe.dtvhd.1504 | DTVHD
+directv.pe.somvhd.1506 | SOMVHD
+directv.pe.cc.hd | CC HD
+directv.pe.stunhd.1508 | STUNHD
+directv.pe.cmaxhd.1509 | CMAXHD
+directv.pe.morbhd | MORBHD
+directv.pe.dhehd.1513 | DHEHD
+directv.pe.spchd | SPCHD
+directv.pe.hbohd.1524 | HBOHD
+directv.pe.hbo2hd.1525 | HBO2HD
+directv.pe.hboshd.1528 | HBOSHD
+directv.pe.hbophd | HBOPHD
+directv.pe.hbofhd.1534 | HBOFHD
+directv.pe.hboxtm.1542 | HBOXTM
+directv.pe.uprehd.1571 | UPREHD
+directv.pe.uncihd.1572 | UNCIHD
+directv.pe.uncyhd.1573 | UNCYHD
+directv.pe.uncehd.1574 | UNCEHD
+directv.pe.unrehd.1575 | UNREHD
+directv.pe.uprohd.1576 | UPROHD
+directv.pe.uncohd.1577 | UNCOHD
+directv.pe.dshow.1601 | DSHOW
+directv.pe.lig1hd | LIG1HD
+directv.pe.li1mhd | LI1MHD
+directv.pe.dtvshd | DTVSHD
+directv.pe.dtvshd.1610 | DTVSHD
+directv.pe.dspehd | DSPEHD
+directv.pe.ds2hd | DS2HD
+directv.pe.dts.hd | DTS+HD
+directv.pe.dtvshd.1613 | DTVSHD
+directv.pe.ds.bis | DS+BIS
+directv.pe.dtvshd.1614 | DTVSHD
+directv.pe.ds14hd | DS14HD
+directv.pe.dtv2hd | DTV2HD
+directv.pe.ds15hd | DS15HD
+directv.pe.ds16hd | DS16HD
+directv.pe.dtvshd.1616 | DTVSHD
+directv.pe.dtvshd.1617 | DTVSHD
+directv.pe.ds17hd | DS17HD
+directv.pe.dtvshd.1618 | DTVSHD
+directv.pe.ds18hd | DS18HD
+directv.pe.espnhd.1621 | ESPNHD
+directv.pe.esp2hd | ESP2HD
+directv.pe.esp3hd | ESP3HD
+directv.pe.esp4hd | ESP4HD
+directv.pe.esp5hd | ESP5HD
+directv.pe.esp6hd | ESP6HD
+directv.pe.esp7hd | ESP7HD
+directv.pe.golfhd.1628 | GOLFHD
+directv.pe.tycihd | TyCIHD
+directv.pe.dsra.1631 | DSRA
+directv.pe.pxshd | PXSHD
+directv.pe.dtvhd.1650 | DTVHD
+directv.pe.dnewhd | DNEWHD
+directv.pe.ame2hd | AME2HD
+directv.pe.ngeohd | NGEOHD
+directv.pe.disthd | DISTHD
+directv.pe.dsc.hd | DSC HD
+directv.pe.anmlhd.1734 | ANMLHD
+directv.pe.diswhd | DISWHD
+directv.pe.tlchd.1740 | TLCHD
+directv.pe.thchd | THCHD
+directv.pe.h2hd.1744 | H2HD
+directv.pe.encint | ENCINT
+directv.pe.ant3hd | ANT3HD
+directv.pe.fra24.1764 | FRA24
+directv.pe.dtvhd.1802 | DTVHD
+directv.pe.epluhd.1804 | EPLUHD
+directv.pe.dtv4k | DTV4K
+directv.pe.tx44 | TX44
+directv.pe.veri | VERI
