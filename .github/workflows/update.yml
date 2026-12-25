@@ -1,7 +1,7 @@
 name: Update Movistar EPG
 on:
   push:
-    branches: [main, feature/directv-peru]
+    branches: [main, feature/directv-peru, test/gatotv-integration]
     paths:
       - "scripts/**"
       - "package.json"
@@ -22,7 +22,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Prepare Python for GatoTV
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Build XMLTV
+        env:
+          GATOTV_LIMIT: ${{ github.ref == 'refs/heads/test/gatotv-integration' && '25' || '' }}
+          GATOTV_DAYS: ${{ github.ref == 'refs/heads/test/gatotv-integration' && '1' || '3' }}
         run: npm run build
       - name: Upload test XMLTV
         if: always()
