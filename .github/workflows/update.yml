@@ -1,7 +1,13 @@
 name: Update Movistar EPG
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/update.yml"
   push:
-    branches: [main, feature/directv-peru, integration/gatotv, integration/programadorx-epg]
+    branches: [main, feature/directv-peru, integration/gatotv, integration/programadorx-epg, fix/directv-cache-fallback]
     paths:
       - "scripts/**"
       - "package.json"

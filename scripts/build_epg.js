@@ -28,7 +28,55 @@ function collectProgramadorX(){
   return {channels:data.channels,programmes:data.programmes};
 }
 const results=[],errors=[];for(const c of countries){try{const r=await collect(c);results.push(r);console.log(c.code+": "+r.channels.length+" canales, "+r.programs.length+" programas");}catch(e){errors.push({country:c.code,error:e.message});console.error(c.code+": "+e.message);}}
-try { const directv = await collectDirectv(); results.push({country:{code:"dtv",name:"DIRECTV Perú"},channels:directv.channels.map(c=>({id:c.id,name:c.name,number:c.number,icon:c.icon})),programs:directv.programmes}); console.log("directv: "+directv.channels.length+" canales, "+directv.programmes.length+" programas"); } catch (e) { console.warn("DIRECTV Perú (fuente opcional): "+e.message); }
+function decodeXml(value){return String(value??"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&");}
+function directvFromXml(xml){
+  const channels=[],programmes=[];
+  const channelRe=/<channel\s+id="(directv\.pe\.[^"]+)"[^>]*>([\s\S]*?)<\/channel>/g;
+  let m;
+  while((m=channelRe.exec(xml))){
+    const names=[...m[2].matchAll(/<display-name>([\s\S]*?)<\/display-name>/g)].map(x=>decodeXml(x[1].trim()));
+    const icon=m[2].match(/<icon\s+src="([^"]+)"/);
+    channels.push({id:m[1],name:names[0]||m[1],number:names[1]||"",icon:icon?decodeXml(icon[1]):""});
+  }
+  const programmeRe=/<programme\s+start="([^"]+)"\s+stop="([^"]+)"\s+channel="(directv\.pe\.[^"]+)"[^>]*>([\s\S]*?)<\/programme>/g;
+  while((m=programmeRe.exec(xml))){
+    const title=m[4].match(/<title(?:\s+[^>]*)?>([\s\S]*?)<\/title>/);
+    const desc=m[4].match(/<desc(?:\s+[^>]*)?>([\s\S]*?)<\/desc>/);
+    programmes.push({channel:m[3],start:m[1],stop:m[2],title:title?decodeXml(title[1].trim()):"Sin título",desc:desc?decodeXml(desc[1].trim()):""});
+  }
+  if(channels.length<50||programmes.length<500)throw Error("Respaldo DIRECTV incompleto: "+channels.length+" canales y "+programmes.length+" programas.");
+  return {channels,programmes};
+}
+async function loadDirectvFallback(){
+  const urls=[
+    "https://raw.githubusercontent.com/ottlat/pe/gh-pages/epg.xml",
+    "https://raw.githubusercontent.com/ottlat/pe/backup/pe-gh-pages-before-programadorx-2026-12-26/epg.xml"
+  ];
+  let lastError;
+  for(const url of urls){
+    try{
+      const response=await fetch(url,{headers:{"user-agent":"ottlat-pe-epg/1.0"},signal:AbortSignal.timeout(90000)});
+      if(!response.ok)throw Error("HTTP "+response.status);
+      const data=directvFromXml(await response.text());
+      console.log("DIRECTV: respaldo conservado desde "+url+" ("+data.channels.length+" canales, "+data.programmes.length+" programas).");
+      return data;
+    }catch(error){lastError=error;console.warn("No se pudo usar respaldo DIRECTV "+url+": "+error.message);}
+  }
+  throw lastError||Error("No existe respaldo DIRECTV utilizable.");
+}
+try {
+  const directv = await collectDirectv();
+  results.push({country:{code:"dtv",name:"DIRECTV Perú"},channels:directv.channels.map(c=>({id:c.id,name:c.name,number:c.number,icon:c.icon})),programs:directv.programmes,fallback:false});
+  console.log("directv: "+directv.channels.length+" canales, "+directv.programmes.length+" programas (en vivo)");
+} catch (e) {
+  console.warn("DIRECTV Perú en vivo no disponible: "+e.message);
+  try {
+    const directv=await loadDirectvFallback();
+    results.push({country:{code:"dtv",name:"DIRECTV Perú"},channels:directv.channels,programs:directv.programmes,fallback:true});
+  } catch(fallbackError) {
+    throw Error("Se cancela la publicación para no eliminar DIRECTV del XML: "+fallbackError.message);
+  }
+}
 try { const gatotv = collectGatotv(); results.push({country:{code:"gatotv",name:"GatoTV"},channels:gatotv.channels,programs:gatotv.programmes}); console.log("gatotv: "+gatotv.channels.length+" canales, "+gatotv.programmes.length+" programas"); } catch (e) { console.warn("GatoTV (fuente opcional): "+e.message); }
 try {
   const programadorx = collectProgramadorX();
@@ -44,5 +92,5 @@ const cx=channels.map(c=>'  <channel id="'+esc(c.id)+'">\n    <display-name>'+es
 programs.sort((a,b)=>a.start.localeCompare(b.start)||a.channel.localeCompare(b.channel));const px=programs.map(p=>'  <programme start="'+p.start+'" stop="'+p.stop+'" channel="'+esc(p.channel)+'">\n    <title lang="es">'+esc(p.title)+'</title>\n'+(p.desc?'    <desc lang="es">'+esc(p.desc)+'</desc>\n':"")+'  </programme>').join("\n");
 const groups=new Map();for(const p of programs){if(!groups.has(p.channel))groups.set(p.channel,[]);groups.get(p.channel).push(p);}let overlaps=0;for(const a of groups.values()){a.sort((x,y)=>x.start.localeCompare(y.start));let furthest=null;for(const p of a){if(furthest&&p.start<furthest.stop)overlaps++;if(!furthest||p.stop>furthest.stop)furthest=p;}}
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n<tv generator-info-name="ottlat/pe" generator-info-url="https://github.com/ottlat/pe">\n'+cx+"\n"+px+"\n</tv>\n";
-const report={generatedAt:new Date().toISOString(),window:{start:new Date(from*1000).toISOString(),end:new Date(to*1000).toISOString()},countries:results.map(r=>({code:r.country.code,name:r.country.name,channels:r.channels.length,programmes:r.programs.length})),totalChannels:channels.length,totalProgrammes:programs.length,duplicatesRemoved:all.length-programs.length,overlappingProgrammes:overlaps};
+const report={generatedAt:new Date().toISOString(),window:{start:new Date(from*1000).toISOString(),end:new Date(to*1000).toISOString()},countries:results.map(r=>({code:r.country.code,name:r.country.name,channels:r.channels.length,programmes:r.programs.length,...(r.country.code==="dtv"?{fallback:Boolean(r.fallback)}:{})})),totalChannels:channels.length,totalProgrammes:programs.length,duplicatesRemoved:all.length-programs.length,overlappingProgrammes:overlaps};
 if(!channels.length||!programs.length)throw Error("La guía quedó vacía; no se publica.");await fs.writeFile("dist/epg.xml",xml);await fs.writeFile("dist/epg.xml.gz",gzipSync(Buffer.from(xml)));await fs.writeFile("dist/validation.json",JSON.stringify(report,null,2));console.log("OK "+channels.length+" canales; "+programs.length+" programas; "+overlaps+" solapamientos.");
