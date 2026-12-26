@@ -155,7 +155,7 @@ class ScheduleParser(HTMLParser):
         if tag == "span" and self.title_depth:
             self.title_depth -= 1
         elif tag == "tr":
-            self.row["title"] = re.sub(r"\\s+", " ", " ".join(self.title_parts)).strip()
+            self.row["title"] = re.sub(r"\s+", " ", " ".join(self.title_parts)).strip()
             if len(self.row["times"]) >= 2:
                 self.rows.append(self.row)
             self.row = None
@@ -217,7 +217,7 @@ def channel_programmes(url: str, day: date, source_tz: timezone):
     except Exception as exc:
         return [], str(exc)
 
-    date_heading = re.search(r"Horarios para el\\s+.{0,35}?(\\d{1,2}\\s+de\\s+[a-záéíóú]+\\s+de\\s+\\d{4})", page.text, re.I)
+    date_heading = re.search(r"Horarios para el\s+.{0,35}?(\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})", page.text, re.I)
     if date_heading:
         actual_day = parse_date(date_heading.group(1))
         if actual_day and actual_day != day:
