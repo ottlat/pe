@@ -43,17 +43,41 @@ def main():
             clean.append(p)
     clean.sort(key=lambda p: (int(p["start"]), p["channel"]))
     overlap_count = 0
+    overlap_channels = set()
+    overlap_samples = []
     by_channel = defaultdict(list)
     for p in clean:
         by_channel[p["channel"]].append(p)
-    for items in by_channel.values():
+    for channel_id, items in by_channel.items():
         items.sort(key=lambda p: int(p["start"]))
-        previous_stop = None
-        for p in items:
-            start, stop = int(p["start"]), int(p["stop"])
-            if previous_stop is not None and start < previous_stop:
-                overlap_count += 1
-            previous_stop = max(previous_stop or stop, stop)
+        for i, first in enumerate(items):
+            first_start, first_stop = int(first["start"]), int(first["stop"])
+            for second in items[i + 1:]:
+                second_start = int(second["start"])
+                if second_start >= first_stop:
+                    break
+                second_stop = int(second["stop"])
+                if second_start < first_stop and second_stop > first_start:
+                    overlap_count += 1
+                    overlap_channels.add(channel_id)
+                    if len(overlap_samples) < 100:
+                        overlap_samples.append({
+                            "channel": channel_id,
+                            "first": {
+                                "start": stamp(first_start), "stop": stamp(first_stop),
+                                "title": first.get("title", ""),
+                                "sourceDay": first.get("sourceDay"),
+                                "sourceStart": first.get("sourceStart"),
+                                "sourceStop": first.get("sourceStop"),
+                            },
+                            "second": {
+                                "start": stamp(second_start), "stop": stamp(second_stop),
+                                "title": second.get("title", ""),
+                                "sourceDay": second.get("sourceDay"),
+                                "sourceStart": second.get("sourceStart"),
+                                "sourceStop": second.get("sourceStop"),
+                            },
+                        })
     channel_xml = []
     for c in channels:
         channel_xml.append(
@@ -93,6 +117,8 @@ def main():
         "invalidDurationsSkipped": len(invalid_durations),
         "invalidDurationSamples": invalid_durations[:10],
         "overlappingProgrammes": overlap_count,
+        "channelsWithOverlaps": len(overlap_channels),
+        "overlapSamples": overlap_samples,
         "extractorErrors": data.get("report", {}).get("errors"),
         "dailyChannels": data.get("report", {}).get("dailyChannels"),
         "dailyProgrammes": data.get("report", {}).get("dailyProgrammes"),
