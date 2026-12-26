@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { gzipSync } from "node:zlib";
+import { execFileSync } from "node:child_process";
 import { collectDirectv } from "./directv.js";
 const countries = [{code:"pe",id:28,locale:"es-PE",name:"Perú"},{code:"co",id:33,locale:"es-CO",name:"Colombia"},{code:"cl",id:26,locale:"es-CL",name:"Chile"},{code:"ar",id:29,locale:"es-AR",name:"Argentina"}];
 const now = Math.floor(Date.now()/1000), from = now-7200, to = now+259200, chunkSize=25;
@@ -12,8 +13,32 @@ async function json(url){const r=await fetch(url,{headers:{accept:"application/j
 async function collect(c){const base="https://contentapi-"+c.code+".cdn.telefonica.com/"+c.id+"/default/"+c.locale;const cat=await json(base+"/contents/all?contentTypes=LCH&ca_active=true&orderBy=contentOrder&limit=1000");const raw=list(cat?.Content);if(!raw.length)throw Error("Catálogo sin Content.List");const map=new Map(raw.filter(x=>x?.Pid).map(x=>[String(x.Pid),x]));const pids=[...map.keys()],programs=[],channelIds=new Map(),usedIds=new Set();for(const [pid,x] of map){const display=x.Name||x.ChannelName||x.CallLetter||pid;const key=slug(display)||slug(x.CallLetter)||pid.toLowerCase();let id="movistar."+c.code+"."+key;if(usedIds.has(id))id+="-"+slug(pid);usedIds.add(id);channelIds.set(pid,id);}
 for(let i=0;i<pids.length;i+=chunkSize){const q=new URLSearchParams({fields:"Title,ChannelName,Description,CallLetter,Start,End,LiveChannelPid",orderBy:"START_TIME:a",filteravailability:"true",liveChannelPids:pids.slice(i,i+chunkSize).join(","),starttime:String(from),endtime:String(to)});const data=await json(base+"/schedules?"+q.toString());for(const x of list(data?.Content)){const pid=String(x.LiveChannelPid??x.liveChannelPid??"");if(!map.has(pid))continue;const start=stamp(x.Start),stop=stamp(x.End);if(!start||!stop||epoch(x.End)<=epoch(x.Start))continue;programs.push({channel:channelIds.get(pid),start,stop,title:x.Title||"Sin título",desc:x.Description||""});}}
 const channels=[...map].map(([pid,x])=>({id:channelIds.get(pid),name:x.Name||x.ChannelName||x.CallLetter||pid,number:x.ChannelNumber||"",call:x.CallLetter||""}));return {country:c,channels,programs};}
+function collectGatotv(){
+  const python = process.platform === "win32" ? "python" : "python3";
+  const raw = execFileSync(python, ["scripts/gatotv.py"], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "inherit"],
+    env: process.env,
+    maxBuffer: 64 * 1024 * 1024
+  });
+  const data = JSON.parse(raw);
+  if (!Array.isArray(data.channels) || !Array.isArray(data.programmes) || data.channels.length < 10 || data.programmes.length < 30) {
+    throw Error("Resultado insuficiente de GatoTV.");
+  }
+  return {
+    channels: data.channels,
+    programmes: data.programmes.map(p => ({
+      channel: p.channel,
+      start: stamp(p.start),
+      stop: stamp(p.stop),
+      title: p.title || "Sin título",
+      desc: p.desc || ""
+    }))
+  };
+}
 const results=[],errors=[];for(const c of countries){try{const r=await collect(c);results.push(r);console.log(c.code+": "+r.channels.length+" canales, "+r.programs.length+" programas");}catch(e){errors.push({country:c.code,error:e.message});console.error(c.code+": "+e.message);}}
 try { const directv = await collectDirectv(); results.push({country:{code:"dtv",name:"DIRECTV Perú"},channels:directv.channels.map(c=>({id:c.id,name:c.name,number:c.number,icon:c.icon})),programs:directv.programmes}); console.log("directv: "+directv.channels.length+" canales, "+directv.programmes.length+" programas"); } catch (e) { console.warn("DIRECTV Perú (fuente opcional): "+e.message); }
+try { const gatotv = collectGatotv(); results.push({country:{code:"gatotv",name:"GatoTV"},channels:gatotv.channels,programs:gatotv.programmes}); console.log("gatotv: "+gatotv.channels.length+" canales, "+gatotv.programmes.length+" programas"); } catch (e) { console.warn("GatoTV (fuente opcional): "+e.message); }
 await fs.mkdir("dist",{recursive:true});if(errors.length){await fs.writeFile("dist/source-errors.json",JSON.stringify(errors,null,2));throw Error("Se cancela la publicación: fallaron fuentes "+errors.map(x=>x.country).join(","));}
 const channels=results.flatMap(x=>x.channels),all=results.flatMap(x=>x.programs),seen=new Set(),programs=[];for(const p of all){const k=[p.channel,p.start,p.stop,p.title].join("|");if(!seen.has(k)){seen.add(k);programs.push(p);}}
 const cx=channels.map(c=>'  <channel id="'+esc(c.id)+'">\n    <display-name>'+esc(c.name)+'</display-name>\n'+(c.number?'    <display-name>'+esc(c.number)+'</display-name>\n':"")+(c.call?'    <display-name>'+esc(c.call)+'</display-name>\n':"")+(c.icon?'    <icon src="'+esc(c.icon)+'" />\n':"")+'  </channel>').join("\n");

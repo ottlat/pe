@@ -1,7 +1,7 @@
 name: Update Movistar EPG
 on:
   push:
-    branches: [main, feature/directv-peru]
+    branches: [main, feature/directv-peru, integration/gatotv]
     paths:
       - "scripts/**"
       - "package.json"
@@ -22,6 +22,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Prepare Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Build XMLTV
         run: npm run build
       - name: Upload test XMLTV
