@@ -107,13 +107,64 @@ def fetch_page(url: str) -> PageParser:
                 raw = response.read()
                 charset = response.headers.get_content_charset() or "utf-8"
             parser = PageParser()
-            parser.feed(raw.decode(charset, errors="replace"))
+            parser.raw_html = raw.decode(charset, errors="replace")
+            parser.feed(parser.raw_html)
             return parser
         except (HTTPError, URLError, TimeoutError, OSError) as exc:
             last_error = exc
             if attempt < 2:
                 time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(f"No se pudo consultar {url}: {last_error}")
+
+
+class ScheduleParser(HTMLParser):
+    """Lee las filas EPG y sus atributos time[datetime], como iptv-org."""
+    ROW_CLASSES = {"tbl_EPG_row", "tbl_EPG_rowAlternate", "tbl_EPG_row_selected"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []
+        self.row = None
+        self.td_index = 0
+        self.title_depth = 0
+        self.title_parts = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "tr" and set((attrs.get("class") or "").split()) & self.ROW_CLASSES:
+            self.row = {"times": [], "title": ""}
+            self.td_index = 0
+            self.title_depth = 0
+            self.title_parts = []
+        elif self.row is not None and tag == "td":
+            self.td_index += 1
+        elif self.row is not None and tag == "time" and self.td_index in (1, 2):
+            value = attrs.get("datetime")
+            if value:
+                self.row["times"].append(value.strip())
+        elif self.row is not None and tag == "span" and self.td_index in (3, 4):
+            self.title_depth += 1
+
+    def handle_data(self, data):
+        if self.row is not None and self.title_depth:
+            self.title_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if self.row is None:
+            return
+        if tag == "span" and self.title_depth:
+            self.title_depth -= 1
+        elif tag == "tr":
+            self.row["title"] = re.sub(r"\\s+", " ", " ".join(self.title_parts)).strip()
+            if len(self.row["times"]) >= 2:
+                self.rows.append(self.row)
+            self.row = None
+
+
+def parse_schedule_rows(html: str):
+    parser = ScheduleParser()
+    parser.feed(html)
+    return parser.rows
 
 
 def parse_date(text: str) -> date | None:
@@ -160,51 +211,48 @@ def convert_clock(value: str, meridiem: str | None) -> tuple[int, int] | None:
     return hour, minute
 
 
-def channel_programmes(url: str, day: date, source_tz: ZoneInfo):
+def channel_programmes(url: str, day: date, source_tz: timezone):
     try:
         page = fetch_page(url)
     except Exception as exc:
         return [], str(exc)
 
-    date_heading = re.search(r"Horarios para el\s+.{0,35}?(\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})", page.text, re.I)
+    date_heading = re.search(r"Horarios para el\\s+.{0,35}?(\\d{1,2}\\s+de\\s+[a-záéíóú]+\\s+de\\s+\\d{4})", page.text, re.I)
     if date_heading:
         actual_day = parse_date(date_heading.group(1))
         if actual_day and actual_day != day:
             return [], f"Fecha distinta en {url}: se esperaba {day}, la página muestra {actual_day}"
 
-    clock = r"\d{1,2}:\d{2}"
-    meridiem = r"(?:AM|PM)?"
-    row_re = re.compile(
-        rf"(?P<start>{clock})\s*(?P<start_ampm>AM|PM)?\s+"
-        rf"(?P<stop>{clock})\s*(?P<stop_ampm>AM|PM)?\s+"
-        rf"(?P<title>.*?)"
-        rf"(?=(?:{clock}\s*{meridiem})\s+(?:{clock}\s*{meridiem})\s+|$)",
-        re.I | re.S,
-    )
+    rows = parse_schedule_rows(page.raw_html)
+    if not rows:
+        return [], f"No se encontraron filas EPG con atributos datetime en {url}"
 
-    found = []
+    # GatoTV usa la zona fija EST en los atributos datetime, como iptv-org.
     schedule_day = day - timedelta(days=1)
-    for index, match in enumerate(row_re.finditer(page.text)):
-        start_clock = convert_clock(match.group("start"), match.group("start_ampm"))
-        stop_clock = convert_clock(match.group("stop"), match.group("stop_ampm"))
-        title = re.sub(r"\s+", " ", match.group("title")).strip()
-        title = re.sub(r"^(?:Madrugada|Mañana|Tarde|Noche)\s+", "", title, flags=re.I).strip()
+    found = []
+    for index, row in enumerate(rows):
+        start_clock = convert_clock(row["times"][0], None)
+        stop_clock = convert_clock(row["times"][1], None)
+        title = row["title"]
         if not start_clock or not stop_clock or not title or len(title) > 300:
             continue
+
         if index == 0 and start_clock[0] >= 5:
             schedule_day += timedelta(days=1)
-        start = datetime(schedule_day.year, schedule_day.month, schedule_day.day, *start_clock, tzinfo=source_tz)
-        stop = datetime(schedule_day.year, schedule_day.month, schedule_day.day, *stop_clock, tzinfo=source_tz)
-        if stop <= start:
+
+        start = datetime(schedule_day.year, schedule_day.month, schedule_day.day,
+                         *start_clock, tzinfo=source_tz)
+        stop = datetime(schedule_day.year, schedule_day.month, schedule_day.day,
+                        *stop_clock, tzinfo=source_tz)
+        if stop < start:
             stop += timedelta(days=1)
             schedule_day += timedelta(days=1)
         if stop - start > timedelta(hours=12):
             continue
-        start = start.astimezone(TZ)
-        stop = stop.astimezone(TZ)
+
         found.append({
-            "start": int(start.timestamp()),
-            "stop": int(stop.timestamp()),
+            "start": int(start.astimezone(timezone.utc).timestamp()),
+            "stop": int(stop.astimezone(timezone.utc).timestamp()),
             "title": title,
         })
 
@@ -216,7 +264,7 @@ def channel_programmes(url: str, day: date, source_tz: ZoneInfo):
             seen.add(key)
             unique.append(item)
     if not unique:
-        return [], f"Sin horarios en {url}"
+        return [], f"Sin horarios válidos en {url}"
     return unique, None
 
 
