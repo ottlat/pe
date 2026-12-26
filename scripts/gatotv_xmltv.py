@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Convierte la extracción JSON aislada de GatoTV a XMLTV y valida su estructura."""
+import gzip
+import json
+import sys
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from xml.sax.saxutils import escape, quoteattr
+
+def stamp(value):
+    return datetime.fromtimestamp(int(value), timezone.utc).strftime("%Y%m%d%H%M%S +0000")
+
+def main():
+    source = Path(sys.argv[1] if len(sys.argv) > 1 else "gatotv-data.json")
+    data = json.loads(source.read_text(encoding="utf-8"))
+    channels = data.get("channels", [])
+    programmes = data.get("programmes", [])
+    if not channels or not programmes:
+        raise SystemExit("Validación fallida: no hay canales o programas.")
+
+    ids = [c["id"] for c in channels]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("Validación fallida: IDs de canal duplicados.")
+    known = set(ids)
+    seen = set()
+    clean = []
+    for p in programmes:
+        if p.get("channel") not in known:
+            raise SystemExit("Validación fallida: programa asociado a un canal inexistente.")
+        start, stop = int(p["start"]), int(p["stop"])
+        if stop <= start:
+            raise SystemExit("Validación fallida: duración inválida.")
+        key = (p["channel"], start, stop, p.get("title", ""))
+        if key not in seen:
+            seen.add(key)
+            clean.append(p)
+    clean.sort(key=lambda p: (int(p["start"]), p["channel"]))
+
+    overlap_count = 0
+    by_channel = defaultdict(list)
+    for p in clean:
+        by_channel[p["channel"]].append(p)
+    for items in by_channel.values():
+        items.sort(key=lambda p: int(p["start"]))
+        previous_stop = None
+        for p in items:
+            start, stop = int(p["start"]), int(p["stop"])
+            if previous_stop is not None and start < previous_stop:
+                overlap_count += 1
+            previous_stop = max(previous_stop or stop, stop)
+
+    channel_xml = []
+    for c in channels:
+        channel_xml.append(
+            f'  <channel id={quoteattr(c["id"])}>\\n'
+            f'    <display-name>{escape(c.get("name", c["id"]))}</display-name>\\n'
+            f'  </channel>'
+        )
+    programme_xml = []
+    for p in clean:
+        title = escape(p.get("title") or "Sin título")
+        block = (
+            f'  <programme start={quoteattr(stamp(p["start"]))} '
+            f'stop={quoteattr(stamp(p["stop"]))} channel={quoteattr(p["channel"])}>\\n'
+            f'    <title lang="es">{title}</title>\\n'
+        )
+        if p.get("desc"):
+            block += f'    <desc lang="es">{escape(p["desc"])}</desc>\\n'
+        block += '  </programme>'
+        programme_xml.append(block)
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\\n'
+        '<!DOCTYPE tv SYSTEM "xmltv.dtd">\\n'
+        '<tv generator-info-name="ottlat/pe GatoTV test">\\n'
+        + "\\n".join(channel_xml) + "\\n"
+        + "\\n".join(programme_xml) + "\\n</tv>\\n"
+    )
+    out = Path("dist")
+    out.mkdir(exist_ok=True)
+    (out / "gatotv-test.xml").write_text(xml, encoding="utf-8")
+    (out / "gatotv-test.xml.gz").write_bytes(gzip.compress(xml.encode("utf-8")))
+    report = {
+        "guideDate": data.get("report", {}).get("guideDate"),
+        "days": data.get("report", {}).get("days", []),
+        "channels": len(channels),
+        "programmes": len(clean),
+        "duplicatesRemoved": len(programmes) - len(clean),
+        "overlappingProgrammes": overlap_count,
+        "extractorErrors": data.get("report", {}).get("errors"),
+        "dailyChannels": data.get("report", {}).get("dailyChannels"),
+        "dailyProgrammes": data.get("report", {}).get("dailyProgrammes"),
+        "timezoneOutput": "UTC (+0000)",
+    }
+    (out / "gatotv-validation.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if overlap_count:
+        print("Aviso: se detectaron solapamientos; requieren revisión de horarios.")
+
+if __name__ == "__main__":
+    main()
