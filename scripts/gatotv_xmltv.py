@@ -53,8 +53,8 @@ def main():
     channel_xml = []
     for c in channels:
         channel_xml.append(
-            f'  <channel id={quoteattr(c["id"])}>\\n'
-            f'    <display-name>{escape(c.get("name", c["id"]))}</display-name>\\n'
+            f'  <channel id={quoteattr(c["id"])}>\n'
+            f'    <display-name>{escape(c.get("name", c["id"]))}</display-name>\n'
             f'  </channel>'
         )
     programme_xml = []
@@ -62,20 +62,20 @@ def main():
         title = escape(p.get("title") or "Sin título")
         block = (
             f'  <programme start={quoteattr(stamp(p["start"]))} '
-            f'stop={quoteattr(stamp(p["stop"]))} channel={quoteattr(p["channel"])}>\\n'
-            f'    <title lang="es">{title}</title>\\n'
+            f'stop={quoteattr(stamp(p["stop"]))} channel={quoteattr(p["channel"])}>\n'
+            f'    <title lang="es">{title}</title>\n'
         )
         if p.get("desc"):
-            block += f'    <desc lang="es">{escape(p["desc"])}</desc>\\n'
+            block += f'    <desc lang="es">{escape(p["desc"])}</desc>\n'
         block += '  </programme>'
         programme_xml.append(block)
 
     xml = (
-        '<?xml version="1.0" encoding="UTF-8"?>\\n'
-        '<!DOCTYPE tv SYSTEM "xmltv.dtd">\\n'
-        '<tv generator-info-name="ottlat/pe GatoTV test">\\n'
-        + "\\n".join(channel_xml) + "\\n"
-        + "\\n".join(programme_xml) + "\\n</tv>\\n"
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<!DOCTYPE tv SYSTEM "xmltv.dtd">\n'
+        '<tv generator-info-name="ottlat/pe GatoTV test">\n'
+        + "\n".join(channel_xml) + "\n"
+        + "\n".join(programme_xml) + "\n</tv>\n"
     )
     out = Path("dist")
     out.mkdir(exist_ok=True)
