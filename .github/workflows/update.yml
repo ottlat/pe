@@ -1,49 +1,39 @@
-name: Test full GatoTV integration
+name: Isolated GatoTV test
 on:
   push:
-    branches: [main, feature/directv-peru, test/gatotv-integration]
+    branches: [test/gatotv-integration]
     paths:
-      - "scripts/**"
-      - "package.json"
+      - "scripts/gatotv.py"
+      - "scripts/gatotv_xmltv.py"
       - ".github/workflows/update.yml"
   workflow_dispatch:
-  schedule:
-    - cron: "17 */3 * * *"
 permissions:
-  contents: write
-concurrency:
-  group: movistar-epg
-  cancel-in-progress: false
+  contents: read
 jobs:
-  build:
+  gatotv-only:
+    if: github.ref == 'refs/heads/test/gatotv-integration'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Prepare Python for GatoTV
+      - name: Prepare Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build XMLTV
+      - name: Extract GatoTV only
         env:
           GATOTV_LIMIT: ''
           GATOTV_DAYS: '3'
-        run: npm run build
-      - name: Upload test XMLTV
+        run: python scripts/gatotv.py > gatotv-data.json
+      - name: Create and validate standalone XMLTV
+        run: python scripts/gatotv_xmltv.py gatotv-data.json
+      - name: Upload isolated GatoTV XMLTV
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: epg-prueba-gatotv-completa
-          path: dist/
+          path: |
+            dist/gatotv-test.xml
+            dist/gatotv-test.xml.gz
+            dist/gatotv-validation.json
           if-no-files-found: warn
-          retention-days: 3
-      - name: Publish guide
-        if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_dispatch'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./dist
-          force_orphan: true
+          retention-days: 7
