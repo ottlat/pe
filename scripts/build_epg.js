@@ -31,17 +31,17 @@ const results=[],errors=[];for(const c of countries){try{const r=await collect(c
 function decodeXml(value){return String(value??"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&");}
 function directvFromXml(xml){
   const channels=[],programmes=[];
-  const channelRe=/<channel\\s+id="(directv\\.pe\\.[^"]+)"[^>]*>([\\s\\S]*?)<\\/channel>/g;
+  const channelRe=/<channel\s+id="(directv\.pe\.[^"]+)"[^>]*>([\s\S]*?)<\/channel>/g;
   let m;
   while((m=channelRe.exec(xml))){
-    const names=[...m[2].matchAll(/<display-name>([\\s\\S]*?)<\\/display-name>/g)].map(x=>decodeXml(x[1].trim()));
-    const icon=m[2].match(/<icon\\s+src="([^"]+)"/);
+    const names=[...m[2].matchAll(/<display-name>([\s\S]*?)<\/display-name>/g)].map(x=>decodeXml(x[1].trim()));
+    const icon=m[2].match(/<icon\s+src="([^"]+)"/);
     channels.push({id:m[1],name:names[0]||m[1],number:names[1]||"",icon:icon?decodeXml(icon[1]):""});
   }
-  const programmeRe=/<programme\\s+start="([^"]+)"\\s+stop="([^"]+)"\\s+channel="(directv\\.pe\\.[^"]+)"[^>]*>([\\s\\S]*?)<\\/programme>/g;
+  const programmeRe=/<programme\s+start="([^"]+)"\s+stop="([^"]+)"\s+channel="(directv\.pe\.[^"]+)"[^>]*>([\s\S]*?)<\/programme>/g;
   while((m=programmeRe.exec(xml))){
-    const title=m[4].match(/<title(?:\\s+[^>]*)?>([\\s\\S]*?)<\\/title>/);
-    const desc=m[4].match(/<desc(?:\\s+[^>]*)?>([\\s\\S]*?)<\\/desc>/);
+    const title=m[4].match(/<title(?:\s+[^>]*)?>([\s\S]*?)<\/title>/);
+    const desc=m[4].match(/<desc(?:\s+[^>]*)?>([\s\S]*?)<\/desc>/);
     programmes.push({channel:m[3],start:m[1],stop:m[2],title:title?decodeXml(title[1].trim()):"Sin título",desc:desc?decodeXml(desc[1].trim()):""});
   }
   if(channels.length<50||programmes.length<500)throw Error("Respaldo DIRECTV incompleto: "+channels.length+" canales y "+programmes.length+" programas.");
