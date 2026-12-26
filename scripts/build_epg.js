@@ -15,31 +15,30 @@ for(let i=0;i<pids.length;i+=chunkSize){const q=new URLSearchParams({fields:"Tit
 const channels=[...map].map(([pid,x])=>({id:channelIds.get(pid),name:x.Name||x.ChannelName||x.CallLetter||pid,number:x.ChannelNumber||"",call:x.CallLetter||""}));return {country:c,channels,programs};}
 function collectGatotv(){
   const python = process.platform === "win32" ? "python" : "python3";
-  const raw = execFileSync(python, ["scripts/gatotv.py"], {
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "inherit"],
-    env: process.env,
-    maxBuffer: 64 * 1024 * 1024
-  });
+  const raw = execFileSync(python, ["scripts/gatotv.py"], {encoding:"utf8",stdio:["ignore","pipe","inherit"],env:process.env,maxBuffer:64*1024*1024});
   const data = JSON.parse(raw);
-  if (!Array.isArray(data.channels) || !Array.isArray(data.programmes) || data.channels.length < 10 || data.programmes.length < 30) {
-    throw Error("Resultado insuficiente de GatoTV.");
-  }
-  return {
-    channels: data.channels,
-    programmes: data.programmes.map(p => ({
-      channel: p.channel,
-      start: stamp(p.start),
-      stop: stamp(p.stop),
-      title: p.title || "Sin título",
-      desc: p.desc || ""
-    }))
-  };
+  if (!Array.isArray(data.channels) || !Array.isArray(data.programmes) || data.channels.length < 10 || data.programmes.length < 30) throw Error("Resultado insuficiente de GatoTV.");
+  return {channels:data.channels,programmes:data.programmes.map(p=>({channel:p.channel,start:stamp(p.start),stop:stamp(p.stop),title:p.title||"Sin título",desc:p.desc||""}))};
+}
+function collectProgramadorX(){
+  const python = process.platform === "win32" ? "python" : "python3";
+  const raw = execFileSync(python, ["scripts/programadorx.py"], {encoding:"utf8",stdio:["ignore","pipe","inherit"],env:process.env,maxBuffer:64*1024*1024});
+  const data = JSON.parse(raw);
+  if (!Array.isArray(data.channels) || !Array.isArray(data.programmes) || data.channels.length < 1 || data.programmes.length < 1) throw Error("Resultado insuficiente de ProgramadorX.");
+  return {channels:data.channels,programmes:data.programmes};
 }
 const results=[],errors=[];for(const c of countries){try{const r=await collect(c);results.push(r);console.log(c.code+": "+r.channels.length+" canales, "+r.programs.length+" programas");}catch(e){errors.push({country:c.code,error:e.message});console.error(c.code+": "+e.message);}}
 try { const directv = await collectDirectv(); results.push({country:{code:"dtv",name:"DIRECTV Perú"},channels:directv.channels.map(c=>({id:c.id,name:c.name,number:c.number,icon:c.icon})),programs:directv.programmes}); console.log("directv: "+directv.channels.length+" canales, "+directv.programmes.length+" programas"); } catch (e) { console.warn("DIRECTV Perú (fuente opcional): "+e.message); }
 try { const gatotv = collectGatotv(); results.push({country:{code:"gatotv",name:"GatoTV"},channels:gatotv.channels,programs:gatotv.programmes}); console.log("gatotv: "+gatotv.channels.length+" canales, "+gatotv.programmes.length+" programas"); } catch (e) { console.warn("GatoTV (fuente opcional): "+e.message); }
-await fs.mkdir("dist",{recursive:true});if(errors.length){await fs.writeFile("dist/source-errors.json",JSON.stringify(errors,null,2));throw Error("Se cancela la publicación: fallaron fuentes "+errors.map(x=>x.country).join(","));}
+try {
+  const programadorx = collectProgramadorX();
+  const existingIds = new Set(results.flatMap(source => source.channels.map(channel => channel.id)));
+  const collisions = programadorx.channels.filter(channel => existingIds.has(channel.id)).map(channel => channel.id);
+  if (collisions.length) throw Error("IDs coincidentes con fuentes existentes: "+collisions.slice(0,20).join(", "));
+  results.push({country:{code:"programadorx",name:"ProgramadorX"},channels:programadorx.channels,programs:programadorx.programmes});
+  console.log("programadorx: "+programadorx.channels.length+" canales, "+programadorx.programmes.length+" programas (IDs originales)");
+} catch (e) { console.warn("ProgramadorX (fuente opcional; se conserva el resto de la guía): "+e.message); }
+await fs.mkdir("dist",{recursive:true});if(errors.length){await fs.writeFile("dist/source-errors.json",JSON.stringify(errors,null,2));throw Error("Se cancela la publicación: fallaron fuentes "+errors.map(x=>x.country).join(", "));}
 const channels=results.flatMap(x=>x.channels),all=results.flatMap(x=>x.programs),seen=new Set(),programs=[];for(const p of all){const k=[p.channel,p.start,p.stop,p.title].join("|");if(!seen.has(k)){seen.add(k);programs.push(p);}}
 const cx=channels.map(c=>'  <channel id="'+esc(c.id)+'">\n    <display-name>'+esc(c.name)+'</display-name>\n'+(c.number?'    <display-name>'+esc(c.number)+'</display-name>\n':"")+(c.call?'    <display-name>'+esc(c.call)+'</display-name>\n':"")+(c.icon?'    <icon src="'+esc(c.icon)+'" />\n':"")+'  </channel>').join("\n");
 programs.sort((a,b)=>a.start.localeCompare(b.start)||a.channel.localeCompare(b.channel));const px=programs.map(p=>'  <programme start="'+p.start+'" stop="'+p.stop+'" channel="'+esc(p.channel)+'">\n    <title lang="es">'+esc(p.title)+'</title>\n'+(p.desc?'    <desc lang="es">'+esc(p.desc)+'</desc>\n':"")+'  </programme>').join("\n");
