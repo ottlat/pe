@@ -35,5 +35,6 @@ jobs:
             dist/gatotv-test.xml
             dist/gatotv-test.xml.gz
             dist/gatotv-validation.json
+            gatotv-data.json
           if-no-files-found: warn
           retention-days: 7
