@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-26T10:10:26.436Z",
+  "window": {
+    "start": "2026-12-26T08:03:19.000Z",
+    "end": "2026-12-29T10:03:19.000Z"
+  },
+  "countries": [
+    {
+      "code": "pe",
+      "name": "Perú",
+      "channels": 218,
+      "programmes": 21874
+    },
+    {
+      "code": "co",
+      "name": "Colombia",
+      "channels": 115,
+      "programmes": 11101
+    },
+    {
+      "code": "cl",
+      "name": "Chile",
+      "channels": 197,
+      "programmes": 19870
+    },
+    {
+      "code": "ar",
+      "name": "Argentina",
+      "channels": 134,
+      "programmes": 12196
+    },
+    {
+      "code": "dtv",
+      "name": "DIRECTV Perú",
+      "channels": 364,
+      "programmes": 28027
+    },
+    {
+      "code": "gatotv",
+      "name": "GatoTV",
+      "channels": 1252,
+      "programmes": 110472
+    }
+  ],
+  "totalChannels": 2280,
+  "totalProgrammes": 203540,
+  "duplicatesRemoved": 0,
+  "overlappingProgrammes": 3439
+}
