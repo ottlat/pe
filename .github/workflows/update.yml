@@ -30,15 +30,18 @@ jobs:
         if: github.ref == 'refs/heads/test/programadorx-epg'
         run: python scripts/programadorx_test.py
       - name: Build XMLTV
+        if: github.ref != 'refs/heads/test/programadorx-epg'
         run: npm run build
-      - name: Upload test XMLTV
+      - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: epg-prueba-directv-peru
-          path: dist/
+          name: programadorx-source-audit
+          path: |
+            reports/
+            dist/
           if-no-files-found: warn
-          retention-days: 3
+          retention-days: 7
       - name: Publish guide
         if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_dispatch'
         uses: peaceiris/actions-gh-pages@v4
