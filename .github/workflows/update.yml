@@ -1,7 +1,7 @@
 name: Update Movistar EPG
 on:
   push:
-    branches: [main, feature/directv-peru]
+    branches: [main, feature/directv-peru, integration/gatotv]
     paths:
       - "scripts/**"
       - "package.json"
