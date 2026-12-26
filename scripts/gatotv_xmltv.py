@@ -24,12 +24,19 @@ def main():
     known = set(ids)
     seen = set()
     clean = []
+    invalid_durations = []
     for p in programmes:
         if p.get("channel") not in known:
             raise SystemExit("Validación fallida: programa asociado a un canal inexistente.")
         start, stop = int(p["start"]), int(p["stop"])
         if stop <= start:
-            raise SystemExit("Validación fallida: duración inválida.")
+            invalid_durations.append({
+                "channel": p.get("channel"),
+                "start": start,
+                "stop": stop,
+                "title": p.get("title", "")
+            })
+            continue
         key = (p["channel"], start, stop, p.get("title", ""))
         if key not in seen:
             seen.add(key)
@@ -82,7 +89,9 @@ def main():
         "days": data.get("report", {}).get("days", []),
         "channels": len(channels),
         "programmes": len(clean),
-        "duplicatesRemoved": len(programmes) - len(clean),
+        "duplicatesRemoved": len(programmes) - len(clean) - len(invalid_durations),
+        "invalidDurationsSkipped": len(invalid_durations),
+        "invalidDurationSamples": invalid_durations[:10],
         "overlappingProgrammes": overlap_count,
         "extractorErrors": data.get("report", {}).get("errors"),
         "dailyChannels": data.get("report", {}).get("dailyChannels"),
