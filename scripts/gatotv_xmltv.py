@@ -18,7 +18,6 @@ def main():
     programmes = data.get("programmes", [])
     if not channels or not programmes:
         raise SystemExit("Validación fallida: no hay canales o programas.")
-
     ids = [c["id"] for c in channels]
     if len(ids) != len(set(ids)):
         raise SystemExit("Validación fallida: IDs de canal duplicados.")
@@ -36,7 +35,6 @@ def main():
             seen.add(key)
             clean.append(p)
     clean.sort(key=lambda p: (int(p["start"]), p["channel"]))
-
     overlap_count = 0
     by_channel = defaultdict(list)
     for p in clean:
@@ -49,7 +47,6 @@ def main():
             if previous_stop is not None and start < previous_stop:
                 overlap_count += 1
             previous_stop = max(previous_stop or stop, stop)
-
     channel_xml = []
     for c in channels:
         channel_xml.append(
@@ -69,7 +66,6 @@ def main():
             block += f'    <desc lang="es">{escape(p["desc"])}</desc>\n'
         block += '  </programme>'
         programme_xml.append(block)
-
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<!DOCTYPE tv SYSTEM "xmltv.dtd">\n'
