@@ -228,7 +228,6 @@ def channel_programmes(url: str, day: date, source_tz: timezone):
         return [], f"No se encontraron filas EPG con atributos datetime en {url}"
 
     # GatoTV usa la zona fija EST en los atributos datetime, como iptv-org.
-    schedule_day = day
     found = []
     for index, row in enumerate(rows):
         start_clock = convert_clock(row["times"][0], None)
@@ -237,13 +236,15 @@ def channel_programmes(url: str, day: date, source_tz: timezone):
         if not start_clock or not stop_clock or not title or len(title) > 300:
             continue
 
-        start = datetime(schedule_day.year, schedule_day.month, schedule_day.day,
+        # Cada fila pertenece al día solicitado. Si cruza medianoche,
+        # solo la hora de finalización pasa al día siguiente; no se debe
+        # adelantar la fecha base de las filas posteriores de esta página.
+        start = datetime(day.year, day.month, day.day,
                          *start_clock, tzinfo=source_tz)
-        stop = datetime(schedule_day.year, schedule_day.month, schedule_day.day,
+        stop = datetime(day.year, day.month, day.day,
                         *stop_clock, tzinfo=source_tz)
         if stop < start:
             stop += timedelta(days=1)
-            schedule_day += timedelta(days=1)
         if stop - start > timedelta(hours=12):
             continue
 
